@@ -1,0 +1,14 @@
+{
+  "name": "uncertainty-forge",
+  "version": "1.0.0",
+  "description": "Local-first decision clarity app for turning uncertainty into honest next action.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "smoke": "node test/smoke.test.js",
+    "check": "npm test && npm run smoke"
+  },
+  "keywords": ["decision", "clarity", "local-first", "daily-project"],
+  "author": "OpenClaw daily project",
+  "license": "MIT"
+}

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Uncertainty Forge</title>
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero panel">
+        <div>
+          <p class="eyebrow">local-first decision lab</p>
+          <h1>Uncertainty Forge</h1>
+          <p class="lede">
+            Turn a vague decision into an honest next action. No AI oracle, no fake certainty — just evidence,
+            assumptions, risks, and tests in one sharp brief.
+          </p>
+        </div>
+        <div class="score-card" aria-live="polite">
+          <span class="score-label">clarity</span>
+          <strong id="clarityScore">0</strong>
+          <span id="grade">too vague</span>
+        </div>
+      </section>
+
+      <section class="grid">
+        <form id="decisionForm" class="panel editor">
+          <label>
+            Decision
+            <input id="title" name="title" maxlength="120" placeholder="Should I build this now?" />
+          </label>
+
+          <label>
+            Context
+            <textarea id="context" name="context" rows="5" placeholder="What is the actual situation? What constraint makes the decision matter today?"></textarea>
+          </label>
+
+          <label>
+            Current confidence: <output id="confidenceValue">45</output>%
+            <input id="confidence" name="confidence" type="range" min="0" max="100" />
+          </label>
+
+          <div class="columns">
+            <label>
+              Evidence <span>one per line</span>
+              <textarea id="evidence" rows="7" placeholder="What have you actually observed?"></textarea>
+            </label>
+            <label>
+              Assumptions <span>one per line</span>
+              <textarea id="assumptions" rows="7" placeholder="What are you treating as true without proof?"></textarea>
+            </label>
+            <label>
+              Risks <span>one per line</span>
+              <textarea id="risks" rows="7" placeholder="What could go wrong or waste time?"></textarea>
+            </label>
+            <label>
+              Small tests <span>one per line</span>
+              <textarea id="tests" rows="7" placeholder="What cheap experiment would teach you something?"></textarea>
+            </label>
+          </div>
+        </form>
+
+        <aside class="panel result">
+          <div class="recommendation">
+            <p class="eyebrow">recommended next move</p>
+            <h2 id="recommendation">Narrow the question.</h2>
+          </div>
+
+          <div class="metrics">
+            <div><span id="evidenceCount">0</span><small>evidence</small></div>
+            <div><span id="assumptionCount">0</span><small>assumptions</small></div>
+            <div><span id="riskCount">0</span><small>risks</small></div>
+            <div><span id="testCount">0</span><small>tests</small></div>
+          </div>
+
+          <div class="diagnostics">
+            <p><strong>Pressure:</strong> <span id="pressure">low</span></p>
+            <p><strong>Missing:</strong> <span id="missing">context, evidence, assumptions, risks, tests</span></p>
+          </div>
+
+          <div class="actions">
+            <button id="loadSample" type="button">Load sample</button>
+            <button id="copyBrief" type="button">Copy brief</button>
+            <button id="downloadBrief" type="button">Download .md</button>
+            <button id="reset" type="button" class="danger">Reset</button>
+          </div>
+
+          <p id="toast" class="toast" role="status"></p>
+        </aside>
+      </section>
+    </main>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>
